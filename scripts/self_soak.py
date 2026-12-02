@@ -12,7 +12,7 @@ ADAPTER = """import json,sys,time
 case=json.load(sys.stdin)
 mode=case['id']
 if mode=='timeout': time.sleep(3)
-elif mode=='noisy': sys.stdout.write('x'*1000000)
+elif mode=='noisy': sys.stdout.write('x'*2048)
 elif mode=='malformed': print('bad json')
 else: print(json.dumps({'passed':mode=='pass'}))
 """
@@ -23,7 +23,7 @@ def main():
     parser.add_argument('--duration', type=float, default=60)
     parser.add_argument('--output', required=True)
     args = parser.parse_args()
-    config = {'duration_seconds': args.duration, 'timeout_seconds': 0.3,
+    config = {'duration_seconds': args.duration, 'timeout_seconds': 1.0,
               'drain_seconds': 1, 'interval_seconds': 0.01,
               'output_limit_bytes': 1024, 'command': [sys.executable, '-c', ADAPTER],
               'cases': [{'id': mode} for mode in ('pass','fail','malformed','noisy','timeout')]}

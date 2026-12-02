@@ -1,0 +1,18 @@
+{
+  "experiment": "deterministic-fresh-process-recovery",
+  "seed": 20261202,
+  "tasks_assigned": 100,
+  "tasks_recorded": 100,
+  "retry_limit": 2,
+  "fault_mode": "permanent",
+  "iterations": 100,
+  "failed_iterations": 100,
+  "run_verified": true,
+  "verified_run": true,
+  "unique_task_state": true,
+  "expected_attempt_counts": true,
+  "one_terminal_result_per_task": true,
+  "experiment_outcome": "pass",
+  "acceptance_gates_outcome": "pass",
+  "scope": "Local synthetic retry and shared-state accounting only."
+}

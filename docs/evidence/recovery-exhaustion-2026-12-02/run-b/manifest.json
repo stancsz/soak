@@ -1,0 +1,621 @@
+{
+  "schema_version": 2,
+  "config_sha256": "7061a5fb329f1459fee3da393c5b333ca8020a03a536a9fb2a687479b976436e",
+  "implementation_sha256": "86201e55f321a5858c9d3c08b39a842af334d2ac5e5b88286f99063cdd08681d",
+  "python_version": "3.14.0",
+  "started_at": "2026-12-02T02:59:58.935823+00:00",
+  "case_ids": [
+    "task-000",
+    "task-001",
+    "task-002",
+    "task-003",
+    "task-004",
+    "task-005",
+    "task-006",
+    "task-007",
+    "task-008",
+    "task-009",
+    "task-010",
+    "task-011",
+    "task-012",
+    "task-013",
+    "task-014",
+    "task-015",
+    "task-016",
+    "task-017",
+    "task-018",
+    "task-019",
+    "task-020",
+    "task-021",
+    "task-022",
+    "task-023",
+    "task-024",
+    "task-025",
+    "task-026",
+    "task-027",
+    "task-028",
+    "task-029",
+    "task-030",
+    "task-031",
+    "task-032",
+    "task-033",
+    "task-034",
+    "task-035",
+    "task-036",
+    "task-037",
+    "task-038",
+    "task-039",
+    "task-040",
+    "task-041",
+    "task-042",
+    "task-043",
+    "task-044",
+    "task-045",
+    "task-046",
+    "task-047",
+    "task-048",
+    "task-049",
+    "task-050",
+    "task-051",
+    "task-052",
+    "task-053",
+    "task-054",
+    "task-055",
+    "task-056",
+    "task-057",
+    "task-058",
+    "task-059",
+    "task-060",
+    "task-061",
+    "task-062",
+    "task-063",
+    "task-064",
+    "task-065",
+    "task-066",
+    "task-067",
+    "task-068",
+    "task-069",
+    "task-070",
+    "task-071",
+    "task-072",
+    "task-073",
+    "task-074",
+    "task-075",
+    "task-076",
+    "task-077",
+    "task-078",
+    "task-079",
+    "task-080",
+    "task-081",
+    "task-082",
+    "task-083",
+    "task-084",
+    "task-085",
+    "task-086",
+    "task-087",
+    "task-088",
+    "task-089",
+    "task-090",
+    "task-091",
+    "task-092",
+    "task-093",
+    "task-094",
+    "task-095",
+    "task-096",
+    "task-097",
+    "task-098",
+    "task-099"
+  ],
+  "config": {
+    "duration_seconds": 60,
+    "timeout_seconds": 3,
+    "max_runs": 100,
+    "interval_seconds": 0,
+    "cases": [
+      {
+        "id": "task-000",
+        "transient_failures": 0,
+        "fault_mode": "permanent"
+      },
+      {
+        "id": "task-001",
+        "transient_failures": 1,
+        "fault_mode": "permanent"
+      },
+      {
+        "id": "task-002",
+        "transient_failures": 2,
+        "fault_mode": "permanent"
+      },
+      {
+        "id": "task-003",
+        "transient_failures": 0,
+        "fault_mode": "permanent"
+      },
+      {
+        "id": "task-004",
+        "transient_failures": 1,
+        "fault_mode": "permanent"
+      },
+      {
+        "id": "task-005",
+        "transient_failures": 2,
+        "fault_mode": "permanent"
+      },
+      {
+        "id": "task-006",
+        "transient_failures": 0,
+        "fault_mode": "permanent"
+      },
+      {
+        "id": "task-007",
+        "transient_failures": 1,
+        "fault_mode": "permanent"
+      },
+      {
+        "id": "task-008",
+        "transient_failures": 2,
+        "fault_mode": "permanent"
+      },
+      {
+        "id": "task-009",
+        "transient_failures": 0,
+        "fault_mode": "permanent"
+      },
+      {
+        "id": "task-010",
+        "transient_failures": 1,
+        "fault_mode": "permanent"
+      },
+      {
+        "id": "task-011",
+        "transient_failures": 2,
+        "fault_mode": "permanent"
+      },
+      {
+        "id": "task-012",
+        "transient_failures": 0,
+        "fault_mode": "permanent"
+      },
+      {
+        "id": "task-013",
+        "transient_failures": 1,
+        "fault_mode": "permanent"
+      },
+      {
+        "id": "task-014",
+        "transient_failures": 2,
+        "fault_mode": "permanent"
+      },
+      {
+        "id": "task-015",
+        "transient_failures": 0,
+        "fault_mode": "permanent"
+      },
+      {
+        "id": "task-016",
+        "transient_failures": 1,
+        "fault_mode": "permanent"
+      },
+      {
+        "id": "task-017",
+        "transient_failures": 2,
+        "fault_mode": "permanent"
+      },
+      {
+        "id": "task-018",
+        "transient_failures": 0,
+        "fault_mode": "permanent"
+      },
+      {
+        "id": "task-019",
+        "transient_failures": 1,
+        "fault_mode": "permanent"
+      },
+      {
+        "id": "task-020",
+        "transient_failures": 2,
+        "fault_mode": "permanent"
+      },
+      {
+        "id": "task-021",
+        "transient_failures": 0,
+        "fault_mode": "permanent"
+      },
+      {
+        "id": "task-022",
+        "transient_failures": 1,
+        "fault_mode": "permanent"
+      },
+      {
+        "id": "task-023",
+        "transient_failures": 2,
+        "fault_mode": "permanent"
+      },
+      {
+        "id": "task-024",
+        "transient_failures": 0,
+        "fault_mode": "permanent"
+      },
+      {
+        "id": "task-025",
+        "transient_failures": 1,
+        "fault_mode": "permanent"
+      },
+      {
+        "id": "task-026",
+        "transient_failures": 2,
+        "fault_mode": "permanent"
+      },
+      {
+        "id": "task-027",
+        "transient_failures": 0,
+        "fault_mode": "permanent"
+      },
+      {
+        "id": "task-028",
+        "transient_failures": 1,
+        "fault_mode": "permanent"
+      },
+      {
+        "id": "task-029",
+        "transient_failures": 2,
+        "fault_mode": "permanent"
+      },
+      {
+        "id": "task-030",
+        "transient_failures": 0,
+        "fault_mode": "permanent"
+      },
+      {
+        "id": "task-031",
+        "transient_failures": 1,
+        "fault_mode": "permanent"
+      },
+      {
+        "id": "task-032",
+        "transient_failures": 2,
+        "fault_mode": "permanent"
+      },
+      {
+        "id": "task-033",
+        "transient_failures": 0,
+        "fault_mode": "permanent"
+      },
+      {
+        "id": "task-034",
+        "transient_failures": 1,
+        "fault_mode": "permanent"
+      },
+      {
+        "id": "task-035",
+        "transient_failures": 2,
+        "fault_mode": "permanent"
+      },
+      {
+        "id": "task-036",
+        "transient_failures": 0,
+        "fault_mode": "permanent"
+      },
+      {
+        "id": "task-037",
+        "transient_failures": 1,
+        "fault_mode": "permanent"
+      },
+      {
+        "id": "task-038",
+        "transient_failures": 2,
+        "fault_mode": "permanent"
+      },
+      {
+        "id": "task-039",
+        "transient_failures": 0,
+        "fault_mode": "permanent"
+      },
+      {
+        "id": "task-040",
+        "transient_failures": 1,
+        "fault_mode": "permanent"
+      },
+      {
+        "id": "task-041",
+        "transient_failures": 2,
+        "fault_mode": "permanent"
+      },
+      {
+        "id": "task-042",
+        "transient_failures": 0,
+        "fault_mode": "permanent"
+      },
+      {
+        "id": "task-043",
+        "transient_failures": 1,
+        "fault_mode": "permanent"
+      },
+      {
+        "id": "task-044",
+        "transient_failures": 2,
+        "fault_mode": "permanent"
+      },
+      {
+        "id": "task-045",
+        "transient_failures": 0,
+        "fault_mode": "permanent"
+      },
+      {
+        "id": "task-046",
+        "transient_failures": 1,
+        "fault_mode": "permanent"
+      },
+      {
+        "id": "task-047",
+        "transient_failures": 2,
+        "fault_mode": "permanent"
+      },
+      {
+        "id": "task-048",
+        "transient_failures": 0,
+        "fault_mode": "permanent"
+      },
+      {
+        "id": "task-049",
+        "transient_failures": 1,
+        "fault_mode": "permanent"
+      },
+      {
+        "id": "task-050",
+        "transient_failures": 2,
+        "fault_mode": "permanent"
+      },
+      {
+        "id": "task-051",
+        "transient_failures": 0,
+        "fault_mode": "permanent"
+      },
+      {
+        "id": "task-052",
+        "transient_failures": 1,
+        "fault_mode": "permanent"
+      },
+      {
+        "id": "task-053",
+        "transient_failures": 2,
+        "fault_mode": "permanent"
+      },
+      {
+        "id": "task-054",
+        "transient_failures": 0,
+        "fault_mode": "permanent"
+      },
+      {
+        "id": "task-055",
+        "transient_failures": 1,
+        "fault_mode": "permanent"
+      },
+      {
+        "id": "task-056",
+        "transient_failures": 2,
+        "fault_mode": "permanent"
+      },
+      {
+        "id": "task-057",
+        "transient_failures": 0,
+        "fault_mode": "permanent"
+      },
+      {
+        "id": "task-058",
+        "transient_failures": 1,
+        "fault_mode": "permanent"
+      },
+      {
+        "id": "task-059",
+        "transient_failures": 2,
+        "fault_mode": "permanent"
+      },
+      {
+        "id": "task-060",
+        "transient_failures": 0,
+        "fault_mode": "permanent"
+      },
+      {
+        "id": "task-061",
+        "transient_failures": 1,
+        "fault_mode": "permanent"
+      },
+      {
+        "id": "task-062",
+        "transient_failures": 2,
+        "fault_mode": "permanent"
+      },
+      {
+        "id": "task-063",
+        "transient_failures": 0,
+        "fault_mode": "permanent"
+      },
+      {
+        "id": "task-064",
+        "transient_failures": 1,
+        "fault_mode": "permanent"
+      },
+      {
+        "id": "task-065",
+        "transient_failures": 2,
+        "fault_mode": "permanent"
+      },
+      {
+        "id": "task-066",
+        "transient_failures": 0,
+        "fault_mode": "permanent"
+      },
+      {
+        "id": "task-067",
+        "transient_failures": 1,
+        "fault_mode": "permanent"
+      },
+      {
+        "id": "task-068",
+        "transient_failures": 2,
+        "fault_mode": "permanent"
+      },
+      {
+        "id": "task-069",
+        "transient_failures": 0,
+        "fault_mode": "permanent"
+      },
+      {
+        "id": "task-070",
+        "transient_failures": 1,
+        "fault_mode": "permanent"
+      },
+      {
+        "id": "task-071",
+        "transient_failures": 2,
+        "fault_mode": "permanent"
+      },
+      {
+        "id": "task-072",
+        "transient_failures": 0,
+        "fault_mode": "permanent"
+      },
+      {
+        "id": "task-073",
+        "transient_failures": 1,
+        "fault_mode": "permanent"
+      },
+      {
+        "id": "task-074",
+        "transient_failures": 2,
+        "fault_mode": "permanent"
+      },
+      {
+        "id": "task-075",
+        "transient_failures": 0,
+        "fault_mode": "permanent"
+      },
+      {
+        "id": "task-076",
+        "transient_failures": 1,
+        "fault_mode": "permanent"
+      },
+      {
+        "id": "task-077",
+        "transient_failures": 2,
+        "fault_mode": "permanent"
+      },
+      {
+        "id": "task-078",
+        "transient_failures": 0,
+        "fault_mode": "permanent"
+      },
+      {
+        "id": "task-079",
+        "transient_failures": 1,
+        "fault_mode": "permanent"
+      },
+      {
+        "id": "task-080",
+        "transient_failures": 2,
+        "fault_mode": "permanent"
+      },
+      {
+        "id": "task-081",
+        "transient_failures": 0,
+        "fault_mode": "permanent"
+      },
+      {
+        "id": "task-082",
+        "transient_failures": 1,
+        "fault_mode": "permanent"
+      },
+      {
+        "id": "task-083",
+        "transient_failures": 2,
+        "fault_mode": "permanent"
+      },
+      {
+        "id": "task-084",
+        "transient_failures": 0,
+        "fault_mode": "permanent"
+      },
+      {
+        "id": "task-085",
+        "transient_failures": 1,
+        "fault_mode": "permanent"
+      },
+      {
+        "id": "task-086",
+        "transient_failures": 2,
+        "fault_mode": "permanent"
+      },
+      {
+        "id": "task-087",
+        "transient_failures": 0,
+        "fault_mode": "permanent"
+      },
+      {
+        "id": "task-088",
+        "transient_failures": 1,
+        "fault_mode": "permanent"
+      },
+      {
+        "id": "task-089",
+        "transient_failures": 2,
+        "fault_mode": "permanent"
+      },
+      {
+        "id": "task-090",
+        "transient_failures": 0,
+        "fault_mode": "permanent"
+      },
+      {
+        "id": "task-091",
+        "transient_failures": 1,
+        "fault_mode": "permanent"
+      },
+      {
+        "id": "task-092",
+        "transient_failures": 2,
+        "fault_mode": "permanent"
+      },
+      {
+        "id": "task-093",
+        "transient_failures": 0,
+        "fault_mode": "permanent"
+      },
+      {
+        "id": "task-094",
+        "transient_failures": 1,
+        "fault_mode": "permanent"
+      },
+      {
+        "id": "task-095",
+        "transient_failures": 2,
+        "fault_mode": "permanent"
+      },
+      {
+        "id": "task-096",
+        "transient_failures": 0,
+        "fault_mode": "permanent"
+      },
+      {
+        "id": "task-097",
+        "transient_failures": 1,
+        "fault_mode": "permanent"
+      },
+      {
+        "id": "task-098",
+        "transient_failures": 2,
+        "fault_mode": "permanent"
+      },
+      {
+        "id": "task-099",
+        "transient_failures": 0,
+        "fault_mode": "permanent"
+      }
+    ],
+    "gates": {
+      "min_iterations": 100,
+      "max_failure_rate": 1
+    }
+  }
+}

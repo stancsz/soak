@@ -50,11 +50,12 @@ def run(config, output):
     for source in sorted(Path(__file__).parent.glob("*.py")):
         implementation.update(source.name.encode())
         implementation.update(source.read_bytes())
-    identity = hashlib.sha256(json.dumps(config, sort_keys=True).encode()).hexdigest()
-    (output / "manifest.json").write_text(json.dumps({"schema_version": 1,
+    public_config = {key: value for key, value in config.items() if key != "command"}
+    identity = hashlib.sha256(json.dumps(public_config, sort_keys=True).encode()).hexdigest()
+    (output / "manifest.json").write_text(json.dumps({"schema_version": 2,
         "config_sha256": identity, "implementation_sha256": implementation.hexdigest(),
         "python_version": platform.python_version(), "started_at": datetime.now(timezone.utc).isoformat(),
-        "case_ids": [c["id"] for c in cases]}, indent=2), encoding="utf-8")
+        "case_ids": [c["id"] for c in cases], "config": public_config}, indent=2), encoding="utf-8")
     interrupted = False
     start = time.monotonic()
     deadline = start + duration
@@ -98,7 +99,7 @@ def run(config, output):
                "outcome": "pass" if count and not failures else "fail"}
     summary["termination"] = "interrupted" if interrupted else ("max_runs" if max_runs and count >= max_runs else "duration")
     ordered = sorted(latencies)
-    p95 = ordered[max(0, math.ceil(len(ordered) * 0.95) - 1)] if ordered else None
+    p95 = round(ordered[max(0, math.ceil(len(ordered) * 0.95) - 1)], 4) if ordered else None
     rate = failures / count if count else 1
     violations = []
     if interrupted:
