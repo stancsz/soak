@@ -4,6 +4,7 @@ import hashlib
 import platform
 from datetime import datetime, timezone
 from .process import invoke
+from .integrity import read_key, write_signature
 import math
 import subprocess
 import time
@@ -43,6 +44,9 @@ def run(config, output):
     output_limit = config.get("output_limit_bytes", 65536)
     if isinstance(output_limit, bool) or not isinstance(output_limit, int) or output_limit < 1024:
         raise ValueError("output_limit_bytes must be an integer >= 1024")
+    integrity_key_env = config.get("integrity_key_env")
+    if integrity_key_env is not None:
+        read_key(integrity_key_env)
     latencies = []
     output = Path(output)
     output.mkdir(parents=True, exist_ok=False)
@@ -50,11 +54,12 @@ def run(config, output):
     for source in sorted(Path(__file__).parent.glob("*.py")):
         implementation.update(source.name.encode())
         implementation.update(source.read_bytes())
-    identity = hashlib.sha256(json.dumps(config, sort_keys=True).encode()).hexdigest()
-    (output / "manifest.json").write_text(json.dumps({"schema_version": 1,
+    public_config = {key: value for key, value in config.items() if key != "command"}
+    identity = hashlib.sha256(json.dumps(public_config, sort_keys=True).encode()).hexdigest()
+    (output / "manifest.json").write_text(json.dumps({"schema_version": 2,
         "config_sha256": identity, "implementation_sha256": implementation.hexdigest(),
         "python_version": platform.python_version(), "started_at": datetime.now(timezone.utc).isoformat(),
-        "case_ids": [c["id"] for c in cases]}, indent=2), encoding="utf-8")
+        "case_ids": [c["id"] for c in cases], "config": public_config}, indent=2), encoding="utf-8")
     interrupted = False
     start = time.monotonic()
     deadline = start + duration
@@ -98,7 +103,7 @@ def run(config, output):
                "outcome": "pass" if count and not failures else "fail"}
     summary["termination"] = "interrupted" if interrupted else ("max_runs" if max_runs and count >= max_runs else "duration")
     ordered = sorted(latencies)
-    p95 = ordered[max(0, math.ceil(len(ordered) * 0.95) - 1)] if ordered else None
+    p95 = round(ordered[max(0, math.ceil(len(ordered) * 0.95) - 1)], 4) if ordered else None
     rate = failures / count if count else 1
     violations = []
     if interrupted:
@@ -114,4 +119,6 @@ def run(config, output):
     summary.update(p95_seconds=p95, failure_rate=rate, gate_violations=violations,
                    outcome="pass" if count and not violations else "fail")
     (output / "summary.json").write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
+    if integrity_key_env is not None:
+        write_signature(output, integrity_key_env)
     return summary

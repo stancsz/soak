@@ -1,0 +1,10 @@
+{
+  "iterations": 100,
+  "failures": 0,
+  "elapsed_seconds": 18.5576,
+  "outcome": "pass",
+  "termination": "max_runs",
+  "p95_seconds": 0.2087,
+  "failure_rate": 0.0,
+  "gate_violations": []
+}

@@ -82,6 +82,27 @@ class RunnerTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp, self.assertRaises(ValueError):
             run(config, Path(tmp) / "run")
 
+    def test_verifier_recomputes_summary_and_rejects_dropped_event(self):
+        from soak.verify import verify
+        import tempfile
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp) / "run"
+            config = self.config('import json; print(json.dumps(dict(passed=True)))')
+            run(config, out)
+            manifest = json.loads((out / "manifest.json").read_text(encoding="utf-8"))
+            self.assertNotIn("command", manifest["config"])
+            receipt = verify(out)
+            self.assertTrue(receipt["verified"])
+            events = out / "events.jsonl"
+            lines = events.read_text(encoding="utf-8").splitlines()
+            events.write_text(lines[0] + "\n", encoding="utf-8")
+            summary_path = out / "summary.json"
+            summary = json.loads(summary_path.read_text(encoding="utf-8"))
+            summary.update(iterations=1, p95_seconds=json.loads(lines[0])["elapsed_seconds"])
+            summary_path.write_text(json.dumps(summary), encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "event count does not match max_runs"):
+                verify(out)
+
 
 if __name__ == "__main__":
     unittest.main()
