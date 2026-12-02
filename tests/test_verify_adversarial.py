@@ -138,6 +138,41 @@ class VerifierAdversarialTests(unittest.TestCase):
             self.assertEqual(receipt["failures"], 3)
             self.assertEqual(receipt["workload_outcome"], "pass")
 
+    def test_semantic_quality_remains_owned_by_the_adapter(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            script = (
+                "import json,sys; case=json.load(sys.stdin); "
+                "print(json.dumps({'passed': True, 'detail': 'plausible but degraded output'}))"
+            )
+            config = {
+                "duration_seconds": 30,
+                "timeout_seconds": 2,
+                "max_runs": 1,
+                "cases": [{"id": "expected-correct-output"}],
+                "command": [sys.executable, "-c", script],
+                "gates": {"min_iterations": 1, "max_failure_rate": 0},
+            }
+            root = Path(tmp) / "run"
+            run(config, root)
+            receipt = verify(root)
+            self.assertTrue(receipt["verified"])
+            self.assertEqual(receipt["workload_outcome"], "pass")
+            self.assertIn("plausible but degraded", (root / "events.jsonl").read_text())
+
+    def test_coordinated_run_directory_rewrite_is_outside_authenticity_guarantee(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = self.make_run(Path(tmp) / "run")
+            events_path = root / "events.jsonl"
+            rows = [json.loads(line) for line in events_path.read_text().splitlines()]
+            rows[1]["status"] = "pass"
+            rows[1]["detail"] = "coordinated rewrite"
+            events_path.write_text("".join(json.dumps(row) + "\n" for row in rows))
+            self.rewrite_summary(root)
+            receipt = verify(root)
+            self.assertTrue(receipt["verified"])
+            self.assertEqual(receipt["failures"], 0)
+            self.assertEqual(receipt["workload_outcome"], "pass")
+
 
 if __name__ == "__main__":
     unittest.main()

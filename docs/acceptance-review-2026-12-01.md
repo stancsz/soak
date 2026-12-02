@@ -2,7 +2,7 @@
 
 ## Scope and candidate
 
-Scope is the local implementation increment for a Northstar draft, Soak CLI evidence verification, operating skill and supporting plan/research. This is not a product release review or a live reliability study. Candidate files are in the current uncommitted worktree. The repository HEAD remains `b5d54207c4f8aff7cd9a6db1f22076a860075ca5`. No commit or remote publication is claimed.
+Scope is a local implementation increment for a Northstar draft, Soak CLI evidence verification, operating skill and supporting plan/research. This is not a product release review or a live reliability study. The current candidate and earlier local checks are tracked in the final acceptance section below. Their evidence does not establish a live reliability study or external authenticity.
 
 ## Observed checks
 
@@ -61,7 +61,7 @@ The first outside-checkout attempt with the bundled relative adapter path failed
 
 Advisor selected this local increment under receipt `resp_02f3604de9a39773016b0f8355e4f087d08e94be149c020aa2`. Positive controls verify a workload with one failed iteration and a permanent-fault run with all failures retained. Negative controls reject a dropped final event relabeled as an early duration stop, a duplicate iteration, a duplicate case assignment, a forged failure denominator, and a forged gate pass. The missing-event case exposed that duration termination was not checked against the configured duration; `soak.verify` now rejects that inconsistency. Reproduce with `python -m unittest discover -s tests -p test_verify_adversarial.py -v`.
 
-This establishes only local checks against the named receipt mutations. It does not detect degraded-but-plausible adapter judgments, coordinated edits to every writable run artifact, or adversarial behavior by a live model or provider. The Northstar anti-gaming test therefore remains unknown, with the local controls recorded as partial evidence.
+These local controls reject the named internally inconsistent receipt mutations. Two explicit boundary controls also demonstrate that generic verification cannot reject a semantically degraded result when an adapter reports `passed: true`, or a coordinated event and summary rewrite by an actor who can edit the run directory. Those cases are expected to verify as internally consistent; they define the trust boundary, not evidence of semantic quality or authenticity. The README, Northstar and verifier documentation disclose these limits. Live-model/provider manipulation, externally anchored authenticity and broad anti-gaming remain untested; Northstar anti-gaming remains unknown with partial local evidence.
 
 ## Local test pipeline, 2026-12-02
 
@@ -79,4 +79,6 @@ The site was captured locally in Chromium at 1440×1000 and 375×812. The header
 
 ## Final local candidate checks
 
-On CPython 3.11.14, the exact `python -m unittest discover -s tests -v` command passed all 53 tests in 7.232 seconds. The Northstar contract checker passed with the contract still correctly marked draft. The RD README checker passed reciprocal language links, repository-local paths and visual markup in both READMEs. `git diff --check` passed. The controlled 20-second self-soak passed with 57 iterations across all five fault modes, and its run passed offline verification while correctly retaining 45 workload failures and a failed workload gate. A no-network wheel install into a fresh CPython 3.11 environment passed the four-case installed CLI run and offline verification outside the checkout; wheel SHA-256 `b62789533387ad69b84c4c038649df493e11ee50045383d4618f31f4f49e6b83`.
+On CPython 3.11.14, the exact `python -m unittest discover -s tests -v` command passed 55 tests in 9.890 seconds after adding executable demonstrations for both disclosed trust boundaries. The focused adversarial verifier module passed 9 tests. The Northstar contract checker passed with the contract still correctly marked draft. The RD README checker passed reciprocal language links, repository-local paths and visual markup in both READMEs. The controlled 20-second self-soak passed with 57 iterations across all five fault modes, and its run passed offline verification while correctly retaining 45 workload failures and a failed workload gate. A no-network wheel install into a fresh CPython 3.11 environment passed the four-case installed CLI run and offline verification outside the checkout; wheel SHA-256 `b62789533387ad69b84c4c038649df493e11ee50045383d4618f31f4f49e6b83`.
+
+The verifier tests establish that internally inconsistent receipts are rejected and show that semantic correctness and protection against coordinated edits are outside the generic verifier's guarantees. The reviewer's requested gaps are demonstrated as limits, not left as unexamined behavior. The focused and full suites were run from the candidate worktree after commit `16490a4da294968ada5e3d4b6c903be7b5535962`; final review is bound to the subsequent committed revision.
