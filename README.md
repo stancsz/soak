@@ -19,11 +19,13 @@ python -m soak.cli examples/synthetic.json --output runs/example
 python -m soak.cli verify runs/example
 ```
 
-**Expected result:** `summary.json` reports four iterations and zero failures; the verifier reports `verified: true` and four reconciled events. This exercises Soak's CLI and accounting only; the adapter is synthetic and does not test a real model.
+**Expected result:** `summary.json` reports four iterations and zero failures; the verifier reports `verified: true`, four reconciled events and `authenticity: unattested`. This exercises Soak's CLI and accounting only; the adapter is synthetic and does not test a real model.
 
 The output directory must not already exist. `events.jsonl` is flushed after each iteration, and `summary.json` records the final counts. Exit codes: 0 acceptance gates passed, 1 acceptance failed or no iterations, 2 configuration or filesystem error. A caught keyboard interrupt writes a failed summary; forced termination or filesystem failure may still leave an incomplete run. Manifests record configuration and framework implementation hashes.
 
-Run `python -m soak.cli verify runs/example` to independently reconcile the saved event sequence, summary counts, latency and configured gates. Verification exits 0 for internally consistent evidence, including a correctly recorded failed workload, and 2 for missing or inconsistent evidence. The manifest omits adapter command arguments so credentials passed accidentally on the command line are not copied into the run. Its configuration hash covers the remaining run settings and cases. Keep the original configuration securely if exact replay is required. Verification checks internal consistency, not authenticity against an external attacker who can rewrite the entire run directory.
+Run `python -m soak.cli verify runs/example` to independently reconcile the saved event sequence, summary counts, latency and configured gates. Verification exits 0 for internally consistent evidence, including a correctly recorded failed workload, and 2 for missing or inconsistent evidence. The manifest omits adapter command arguments so credentials passed accidentally on the command line are not copied into the run. Its configuration hash covers the remaining run settings and cases. Keep the original configuration securely if exact replay is required. An unsigned run is reported as `authenticity: unattested`; this checks consistency, not the source of writable files.
+
+For authenticated evidence, obtain at least 32 random bytes from a secret manager and inject them as an environment variable into both the runner and verifier. Add only its variable name to the JSON configuration, for example `"integrity_key_env": "SOAK_RUN_HMAC_KEY"`; never put the secret in the configuration or run directory. Soak writes an HMAC-SHA256 signature over the exact manifest, event log and summary bytes. Verify a signed run with `python -m soak.cli verify runs/example --require-authenticity`. Signed runs are authenticated automatically by ordinary verification; strict mode also fails closed on unsigned runs. The live preflight requires an available key of at least 32 UTF-8 bytes. Authentication proves these files match the holder of that external key; it does not prove the adapter judged output correctly, protect a compromised key, or enforce provider spend limits. Retain key access for later verification and manage key rotation outside Soak.
 
 ## Test a harness and model
 
@@ -31,7 +33,7 @@ Implement an adapter executable that reads one JSON case from stdin and writes o
 
 Configure duration, per-iteration timeout, interval, and optionally max_runs in JSON. Iterations run sequentially. `duration_seconds` stops scheduling; optional `drain_seconds` gives the final iteration a bounded completion window. Per-iteration timeout still applies. Cleanup can add a small overhead. Process descendants may survive a timeout depending on the operating system, so adapters must manage their own children. The framework does not enforce model spend or token budgets: use provider-side limits and an explicit bounded test budget. Never place credentials in configuration, cases, or adapter details. Events and summaries may contain case IDs and adapter details; store them appropriately.
 
-Before a live workload, run `python -m soak.cli preflight CONFIG.json`. This checks for an explicit provider, harness, model ID and revision, request/time caps, and a declared provider or gateway spend cap with an evidence reference. It makes no provider calls. A passing preflight records the cap as operator-declared and unverified. Independently confirm enforcement before starting the run. The included clinic live config currently fails because it lacks target identity and spend-cap fields.
+Before a live workload, run `python -m soak.cli preflight CONFIG.json`. This checks for an explicit provider, harness, model ID and revision, request/time caps, a declared provider or gateway spend cap with an evidence reference, and an available external receipt-authentication key. It makes no provider calls. A passing preflight records the cap as operator-declared and unverified. Independently confirm enforcement before starting the run. The included clinic live config currently fails because it lacks target identity, spend-cap fields and a receipt key.
 
 A passing run means only that the adapter reported success on every completed iteration. Design cases and checks for your workload, record model/harness versions and environment separately, and compare latency and failure patterns over time. See [the soak-testing skill](skills/soak-testing/SKILL.md).
 
@@ -40,10 +42,13 @@ A passing run means only that the adapter reported success on every completed it
 `examples/model_adapter.py` calls an OpenAI-compatible chat endpoint using only the standard library. Set `SOAK_BASE_URL` (including `/v1`), `SOAK_MODEL`, and optionally `SOAK_API_KEY` in the environment, then run:
 
 ```sh
-python -m soak.cli examples/model.json --output runs/model-smoke
+cp examples/model.json CONFIG.json
+python -m soak.cli preflight CONFIG.json
+python -m soak.cli CONFIG.json --output runs/model-smoke
+python -m soak.cli verify runs/model-smoke --require-authenticity
 ```
 
-This configuration permits at most five requests over 60 seconds. Its check only tests whether the expected marker appears; replace cases and evaluation for meaningful acceptance. The endpoint may be a model server or an agent harness exposing this protocol. For CLI harnesses, implement the same JSON adapter contract described above. Model endpoint testing alone does not exercise an agent's tools, persistent state, or recovery behavior.
+The example is intentionally incomplete for live use, so preflight reports missing target, spend-cap and integrity-key fields until you complete the private `CONFIG.json` copy. Set `integrity_key_env` to an environment variable holding a key from a secret manager; keep the value out of the config. Do not run the adapter against a live endpoint unless preflight returns `ready: true` and authoritative settings confirm the cap is enforced. The example permits at most five requests over 60 seconds after its fields are completed. Its check only tests whether the expected marker appears; replace cases and evaluation for meaningful acceptance. The endpoint may be a model server or an agent harness exposing this protocol. For CLI harnesses, implement the same JSON adapter contract described above. Model endpoint testing alone does not exercise an agent's tools, persistent state, or recovery behavior.
 
 ## Acceptance gates
 

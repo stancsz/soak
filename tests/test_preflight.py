@@ -1,9 +1,11 @@
 import json
+import os
 import subprocess
 import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 from soak.preflight import preflight
 
@@ -25,8 +27,10 @@ class PreflightTests(unittest.TestCase):
                 "provider_spend_cap_usd": 1.25,
                 "spend_cap_enforcement": "gateway",
                 "spend_cap_evidence": "gateway budget policy rev 7",
+                "integrity_key_env": "SOAK_TEST_INTEGRITY_KEY",
             }), encoding="utf-8")
-            result = preflight(path)
+            with patch.dict(os.environ, {"SOAK_TEST_INTEGRITY_KEY": "x" * 40}):
+                result = preflight(path)
             self.assertTrue(result["ready"])
             self.assertEqual(result["provider_calls"], 0)
             self.assertEqual(result["spend_cap_attestation"], "operator_declared_unverified")
@@ -37,6 +41,7 @@ class PreflightTests(unittest.TestCase):
         self.assertEqual(result["provider_calls"], 0)
         self.assertIn("live_target_missing", result["errors"])
         self.assertIn("provider_spend_cap_missing_or_invalid", result["errors"])
+        self.assertIn("integrity_key_missing_or_invalid", result["errors"])
 
     def test_cli_reports_missing_live_guards(self):
         with tempfile.TemporaryDirectory() as tmp:

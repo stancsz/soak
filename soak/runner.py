@@ -4,6 +4,7 @@ import hashlib
 import platform
 from datetime import datetime, timezone
 from .process import invoke
+from .integrity import read_key, write_signature
 import math
 import subprocess
 import time
@@ -43,6 +44,9 @@ def run(config, output):
     output_limit = config.get("output_limit_bytes", 65536)
     if isinstance(output_limit, bool) or not isinstance(output_limit, int) or output_limit < 1024:
         raise ValueError("output_limit_bytes must be an integer >= 1024")
+    integrity_key_env = config.get("integrity_key_env")
+    if integrity_key_env is not None:
+        read_key(integrity_key_env)
     latencies = []
     output = Path(output)
     output.mkdir(parents=True, exist_ok=False)
@@ -115,4 +119,6 @@ def run(config, output):
     summary.update(p95_seconds=p95, failure_rate=rate, gate_violations=violations,
                    outcome="pass" if count and not violations else "fail")
     (output / "summary.json").write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
+    if integrity_key_env is not None:
+        write_signature(output, integrity_key_env)
     return summary

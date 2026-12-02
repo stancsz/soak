@@ -2,6 +2,7 @@
 import json
 import math
 from pathlib import Path
+from .integrity import read_key
 
 
 def preflight(config_path):
@@ -24,6 +25,11 @@ def preflight(config_path):
     evidence = config.get("spend_cap_evidence")
     if not isinstance(evidence, str) or not evidence.strip():
         errors.append("spend_cap_evidence_missing")
+
+    try:
+        read_key(config.get("integrity_key_env"))
+    except ValueError:
+        errors.append("integrity_key_missing_or_invalid")
 
     max_runs = config.get("max_runs")
     if isinstance(max_runs, bool) or not isinstance(max_runs, int) or max_runs <= 0:

@@ -3,11 +3,13 @@ import hashlib
 import json
 import math
 from pathlib import Path
+from .integrity import verify_signature
 
 
-def verify(run_dir):
+def verify(run_dir, *, require_authenticity=False):
     root = Path(run_dir)
     manifest = json.loads((root / "manifest.json").read_text(encoding="utf-8"))
+    authenticated = verify_signature(root, manifest, required=require_authenticity)
     summary = json.loads((root / "summary.json").read_text(encoding="utf-8"))
     config = manifest.get("config")
     if manifest.get("schema_version") != 2 or not isinstance(config, dict):
@@ -75,4 +77,5 @@ def verify(run_dir):
                                          "pass" if events and not expected else "fail"):
         raise ValueError("summary does not reconcile with event evidence and gates")
     return {"verified": True, "iterations": len(events), "failures": failures,
-            "workload_outcome": summary["outcome"], "gate_violations": expected}
+            "workload_outcome": summary["outcome"], "gate_violations": expected,
+            "authenticity": "authenticated" if authenticated else "unattested"}

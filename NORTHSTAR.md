@@ -67,7 +67,7 @@ The research question is whether repetition and auditable run evidence expose ac
     },
     "anti_gaming": {
       "result": "unknown",
-      "reason": "Local controls reject internally inconsistent event loss, duplicate iterations and assignments, forged failure denominators, and unearned gate passes; positive controls retain failed workload outcomes. Boundary tests demonstrate that a semantically degraded adapter judgment and coordinated edits to a writable run directory can still verify, so authenticity and semantic correctness are outside this generic verifier's guarantee. Broader anti-gaming remains untested."
+      "reason": "Local controls reject internally inconsistent event loss, duplicate iterations and assignments, forged failure denominators, and unearned gate passes; signed-run controls reject coordinated edits when the external key is available and strict mode rejects unsigned evidence. A fixture demonstrates that a semantically degraded adapter judgment can still pass because correctness belongs to the adapter. Key custody, compromised adapters and broader anti-gaming remain untested."
     }
   },
   "roles": {
